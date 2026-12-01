@@ -119,5 +119,11 @@ Example code is in [`03_building_and_packaging/examples/cpack`](https://github.c
   + set(CPACK_STRIP_FILES TRUE)
   ```
 
+  `non-standard-dir-perm`: `CPACK_INSTALL_DEFAULT_DIRECTORY_PERMISSIONS`
+
 - Others harder to fix:
     - `package-must-activate-ldconfig-trigger`: Seems to be related how packages should be created and [CPack not respecting this yet](https://gitlab.kitware.com/cmake/cmake/-/issues/21834). CMake creates a maintainer script that calls `ldconfig`, which should not be done anymore. Thus we get several error messages (1x ldconfig not called via trigger and 2x ldconfig called via maintainer script)
+    - `package-name-doesnt-match-sonames`
+    - `shared-library-lacks-version`
+
+

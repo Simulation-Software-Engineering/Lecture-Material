@@ -55,25 +55,29 @@ slideOptions:
 
 ## Demo (1/4): Add Install Target to CMake Configuration
 
-- `make install` should install (i.e. copy) `helloworld` and `libsse` in appropriate locations:
+- `make install` should install (i.e. copy) `helloworld`, `libsse` in appropriate locations:
 
-```bash
-prefix/
-  bin/
-  lib/
-  include/
-```
+  ```bash
+  prefix/
+    bin/
+    lib/
+    include/
+  ```
 
 ---
 
 ## CMake Commands for Installation (1/2)
 
-- `set_target_properties(mylibrary PROPERTIES PUBLIC_HEADER "header1.hpp;header2.hpp;...")`
-    - Make headers publicly visible
+- Make headers publicly visible
+
+    ```cmake
+    set_target_properties(mylibrary PROPERTIES PUBLIC_HEADER "header1.hpp;header2.hpp;...")
+    ```
+
 - Where to find headers?
 
-  ```cmake
-  target_include_directories(mylibrary
+    ```cmake
+    target_include_directories(mylibrary
       PRIVATE
           # where the library itself will look for its internal headers
           ${CMAKE_CURRENT_SOURCE_DIR}/includedir
@@ -82,14 +86,16 @@ prefix/
           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
           # where external projects will look for the library's public headers
           $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/includedir>
-  )
-  ```
+    )
+    ```
 
 ---
 
 ## CMake Commands for Installation (2/2)
 
-- Easiest way via CMake module `GNUInstallDirs` (predefines standard destinations and variables: `CMAKE_INSTALL_BINDIR`, `CMAKE_INSTALL_LIBDIR`,...)
+- Easiest way via CMake module `GNUInstallDirs`
+   - predefines standard destinations and variables: `CMAKE_INSTALL_BINDIR`, `CMAKE_INSTALL_LIBDIR`, ...
+   - Can be overwritten if needed.
 - Which type of file has to go where?
 
   ```cmake
@@ -105,10 +111,33 @@ prefix/
 
 ---
 
+## Local Test Installation
+
+- Installation prefix `CMAKE_INSTALL_PREFIX`.
+- Default is set to `/usr/local`.
+- Test locally using a custom prefix:
+  - `cmake -DCMAKE_INSTALL_PREFIX=/path/to/dir .`
+  - `make install`
+
+---
+
+## Packaging
+
+- Goal:
+    - Provide binaries, libraries, and headers to users
+    - Resolve dependencies
+    - Different architectures, configurations, ...
+- Two approaches:
+    1. Packaging as part of the repository (CPack)
+    2. Packaging is done externally (Spack, Conan, Debian, ...)
+- In practice often a mixture of both
+
+---
+
 ## CPack
 
 - CLI tool and [CMake module](https://cmake.org/cmake/help/latest/module/CPack.html)
-- Go-to solution for packaging of C/C++ code
+- Go-to solution for packaging of C/C++ code as part of the repository
 - Requires an `install()` target in CMake project
 - Several [generators](https://cmake.org/cmake/help/latest/manual/cpack-generators.7.html): archive, DEB, RPM, ...
 
@@ -127,26 +156,29 @@ prefix/
   ```cmake
   set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")
   set(CPACK_PACKAGE_VENDOR "SSE Lecturers")
-  set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "SSE CPack example"
-  CACHE STRING "Extended summary.")
+  set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "SSE CPack example")
   set(CPACK_PACKAGE_HOMEPAGE_URL "https://simulation-software-engineering.github.io")
   ```
 
 - Include CPack after variables/options are set
 
   ```cmake
-  ...
   include(CPack)
   ```
+
+- Generates a `CPackConfig.txt` in the binary directory.
 
 ---
 
 ## CPack Configuration (2/2)
 
+- Build as usual
+    - `cmake ..` and `make`
 - Generate package
-    - `cmake ..` and `cpack -G "TGZ;DEB"` or
+    - `cpack` or
     - `make package`
-- Set default
+- Select generators
+    - `cpack -G "TGZ;DEB"`
     - `set(CPACK_GENERATOR "TGZ;DEB")`
 
 ---
@@ -198,10 +230,11 @@ prefix/
 - [Debian Package](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html) is special **archive**
     - Focus here on binary packages
 - File ending `.deb`
-- Used on Ubuntu (and other derivatives)
+- Used by **Debian** and derivatives such as **Ubuntu**, Mint, ...
 - Contents (some optional):
     - `control` file: Name, dependencies etc.
     - `md5sum` or similar: Checksums of bundled files
+    - Changelog of the package
     - Debian installation and removal scripts (`preinst`, `postinst`, `prerm`, `postrm`)
     - Files of actual package (binaries, libraries, includes...)
 
@@ -234,4 +267,5 @@ prefix/
 - [Launchpad](https://launchpad.net/)
 - [CPack documentation](https://cmake.org/cmake/help/latest/module/CPack.html)
 - [List of CPack generators](https://cmake.org/cmake/help/latest/manual/cpack-generators.7.html)
+- [Mastering CMake - Packaging with CPack](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html)
 - [Making a deb package with CMake/CPack and hosting it in a private APT repository](https://decovar.dev/blog/2021/09/23/cmake-cpack-package-deb-apt/)

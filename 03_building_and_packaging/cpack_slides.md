@@ -94,8 +94,8 @@ slideOptions:
 ## CMake Commands for Installation (2/2)
 
 - Easiest way via CMake module `GNUInstallDirs`
-   - predefines standard destinations and variables: `CMAKE_INSTALL_BINDIR`, `CMAKE_INSTALL_LIBDIR`, ...
-   - Can be overwritten if needed.
+    - predefines standard destinations and variables: `CMAKE_INSTALL_BINDIR`, `CMAKE_INSTALL_LIBDIR`, ...
+    - Can be overwritten if needed.
 - Which type of file has to go where?
 
   ```cmake
@@ -116,8 +116,8 @@ slideOptions:
 - Installation prefix `CMAKE_INSTALL_PREFIX`.
 - Default is set to `/usr/local`.
 - Test locally using a custom prefix:
-  - `cmake -DCMAKE_INSTALL_PREFIX=/path/to/dir .`
-  - `make install`
+    - `cmake -DCMAKE_INSTALL_PREFIX=/path/to/dir .`
+    - `make install`
 
 ---
 

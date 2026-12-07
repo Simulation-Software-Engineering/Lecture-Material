@@ -78,6 +78,7 @@ In the issue you just opened, edit the description and:
 ## Review someone else's code
 
 Shortly after you opened your issue to submit your code, another student opened the next one. Review that code. The last one (after the submission deadline) reviews the first one.
+You do not need to wait for the first deadline, if your assigned PR is already ready to review.
 
 Assume that this code was written by another human being, but keep in mind that an assistant is involved. Be kind and thorough, and leave some comments in the pull request. Make sure to:
 

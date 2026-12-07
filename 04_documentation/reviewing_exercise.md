@@ -90,3 +90,6 @@ Assume that this code was written by another human being, but keep in mind that 
 - Comment on individual aspects such as documentation, testing, design, corner cases, and potential bugs. See the [Google Reviewer Guidelines](https://google.github.io/eng-practices/review/reviewer/) for some ideas.
 
 Your goal with any code review is to help the author improve the contribution to a state that can be accepted into the project.
+
+If you have any suggestions on better use of the described tools, add them to your review.
+

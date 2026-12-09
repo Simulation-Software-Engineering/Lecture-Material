@@ -421,7 +421,7 @@ Android's ActionBar class:
 
 **Long description**: how to use, key features, best practices, ...
 
-Example: [preCICE API](https://precice.org/doxygen/main/classprecice_1_1Participant.html)
+Example: [preCICE API](https://api.precice.org/cpp/latest/classprecice_1_1Participant.html)
 
 ---
 
@@ -463,7 +463,7 @@ Example: [preCICE API](https://precice.org/doxygen/main/classprecice_1_1Particip
     - *The bird specified by the given ID.*
     - *True if the bird is in the sanctuary; false otherwise.*
 
-Example: [preCICE API](https://precice.org/doxygen/main/classprecice_1_1Participant.html)
+Example: [preCICE API](https://api.precice.org/cpp/latest/classprecice_1_1Participant.html)
 
 ---
 

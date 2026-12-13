@@ -54,7 +54,7 @@ slideOptions:
 - [PEP 440](https://www.python.org/dev/peps/pep-0440/)
     - [pyMOR](https://pymor.org/): 2022.2.0
 - Calendar versioning
-    - [Ubuntu](ubuntu.com/): 22.10 (Latest), 22.04 (LTS)
+    - [Ubuntu](https://ubuntu.com/): 22.10 (Latest), 22.04 (LTS)
     - [OpenFOAM](https://www.openfoam.com/current-release) (`.com`): v2112
 - Others
     - [TeX](https://tug.org/): 3.141592653 (Latest), 3.14159265 (Ubuntu 20.04)

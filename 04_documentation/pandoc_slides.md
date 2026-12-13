@@ -60,7 +60,7 @@ From [pandoc website](https://pandoc.org/)
 
 <img src="https://github.com/Simulation-Software-Engineering/Lecture-Material/raw/main/04_documentation/figs/pandoc/fig.png?raw=true" width=65%; style="margin-left:auto; margin-right:auto; padding-top: 25px; padding-bottom: 25px;">
 
-[Full diagram](https://pandoc.org/diagram.jpg) on homepage
+[Full diagram](https://pandoc.org/diagram.svgz) on homepage
 
 - Idea: Write documentation/text in lightweight, easy to read/write, git-diffable language, then convert to any (non-git-diffable) format.
 
